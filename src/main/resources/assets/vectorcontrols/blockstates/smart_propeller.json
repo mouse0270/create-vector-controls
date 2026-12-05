@@ -1,0 +1,48 @@
+{
+  "variants": {
+    "facing=east,axis=z": {
+      "model": "aeronautics:block/smart_propeller/block"
+    },
+    "facing=north,axis=x": {
+      "model": "aeronautics:block/smart_propeller/block",
+      "y": 90
+    },
+    "facing=west,axis=z": {
+      "model": "aeronautics:block/smart_propeller/block"
+    },
+    "facing=south,axis=z": {
+      "model": "aeronautics:block/smart_propeller/block"
+    },
+    "facing=up,axis=z": {
+      "model": "aeronautics:block/smart_propeller/block"
+    },
+    "facing=south,axis=x": {
+      "model": "aeronautics:block/smart_propeller/block",
+      "y": 90
+    },
+    "facing=east,axis=x": {
+      "model": "aeronautics:block/smart_propeller/block",
+      "y": 90
+    },
+    "facing=west,axis=x": {
+      "model": "aeronautics:block/smart_propeller/block",
+      "y": 90
+    },
+    "facing=north,axis=z": {
+      "model": "aeronautics:block/smart_propeller/block"
+    },
+    "facing=down,axis=x": {
+      "model": "aeronautics:block/smart_propeller/block",
+      "x": 180,
+      "y": 90
+    },
+    "facing=down,axis=z": {
+      "model": "aeronautics:block/smart_propeller/block",
+      "x": 180
+    },
+    "facing=up,axis=x": {
+      "model": "aeronautics:block/smart_propeller/block",
+      "y": 90
+    }
+  }
+}

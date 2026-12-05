@@ -1,0 +1,144 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+if (javax.tools.ToolProvider.systemJavaCompiler == null) {
+    throw new GradleException('Run Gradle with a full JDK 21. Set JAVA_HOME to the JDK; the Minecraft JRE cannot compile NeoForge.')
+}
+group = 'dev.vectorcontrols'
+version = "${minecraft_version}-${mod_version}"
+base { archivesName = 'vector-controls' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+repositories {
+    maven { url = 'https://maven.createmod.net' }
+    maven { url = 'https://maven.ithundxr.dev/snapshots' }
+    maven { url = 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } }
+    mavenCentral()
+}
+configurations {
+    bundledMods
+    steeringReference
+    implementation.extendsFrom bundledMods
+}
+apply from: 'gradle/embedded-dependencies.gradle'
+dependencies {
+    implementation("com.simibubi.create:create-${minecraft_version}:${create_version}:slim") { transitive = false }
+    implementation "net.createmod.ponder:ponder-neoforge:${ponder_version}+mc${minecraft_version}"
+    implementation "dev.engine-room.flywheel:flywheel-neoforge-${minecraft_version}:${flywheel_version}"
+    implementation "com.tterrag.registrate:Registrate:${registrate_version}"
+    bundledMods("maven.modrinth:create-aeronautics:${aeronautics_version_id}") { transitive = false }
+    bundledMods("maven.modrinth:sable:${sable_version_id}") { transitive = false }
+    compileOnly files(provider { fileTree(layout.buildDirectory.dir('embedded-compile-dependencies')) { include '*.jar' } }).builtBy(tasks.named('extractEmbeddedDependencies'))
+    testCompileOnly files(provider { fileTree(layout.buildDirectory.dir('embedded-compile-dependencies')) { include '*.jar' } }).builtBy(tasks.named('extractEmbeddedDependencies'))
+    steeringReference("maven.modrinth:create-propulsion-simulated:${propulsion_test_version_id}") { transitive = false }
+}
+neoForge {
+    version = neoforge_version
+    mods {
+        vectorcontrols { sourceSet sourceSets.main }
+        vectorcontrols_tests { sourceSet sourceSets.test }
+    }
+    runs {
+        client { client(); loadedMods = [mods.vectorcontrols] }
+        server { server(); programArgument('--nogui'); loadedMods = [mods.vectorcontrols] }
+        recipeTestServer {
+            server()
+            gameDirectory = project.file('run-recipe-test')
+            programArgument('--nogui')
+            systemProperty('vectorcontrols.recipeSmoke', 'true')
+            sourceSet = sourceSets.test
+            loadedMods = [mods.vectorcontrols, mods.vectorcontrols_tests]
+        }
+    }
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.named('processResources') {
+    inputs.property('mod_version', mod_version)
+    filesMatching('META-INF/neoforge.mods.toml') { expand(mod_version: mod_version) }
+}
+tasks.withType(AbstractArchiveTask).configureEach { preserveFileTimestamps = false; reproducibleFileOrder = true }
+tasks.named('jar') { from('LICENSE') { into 'META-INF' } }
+tasks.register('steeringTest', JavaExec) {
+    group = 'verification'
+    description = 'Runs exhaustive steering checks against pinned Propulsion math (test-only dependency).'
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.vectorcontrols.tests.SteeringTest'
+    doFirst { args configurations.steeringReference.singleFile.absolutePath }
+}
+tasks.named('test') { enabled = false; dependsOn tasks.named('steeringTest') }
+tasks.named('check') { dependsOn tasks.named('steeringTest') }
+
+tasks.register('integrationTestJar', Jar) {
+    group = 'verification'
+    description = 'Builds the opt-in test mod; never install this in a normal world.'
+    archiveClassifier = 'tests'
+    from sourceSets.test.output
+}
+
+// Catch missing discovery resources and accidental release packaging regressions.
+tasks.register('verifyReleaseResources') {
+    group = 'verification'
+    dependsOn tasks.named('jar')
+    inputs.dir('src/main/resources/data/vectorcontrols')
+    doLast {
+        def parser = new groovy.json.JsonSlurper()
+        def recipes = fileTree('src/main/resources/data/vectorcontrols/recipe') { include '*.json' }
+        if (recipes.files.size() != 6) throw new GradleException('Expected six production recipes')
+        recipes.each { recipe ->
+            def name = recipe.name - '.json'
+            def id = "vectorcontrols:${name}".toString()
+            def file = file("src/main/resources/data/vectorcontrols/advancement/recipes/redstone/${name}.json")
+            def advancement = parser.parse(file)
+            def ingredient = name == 'underwater_propeller' ? 'create:precision_mechanism' : "aeronautics:${name}".toString()
+            assert advancement.parent == 'minecraft:recipes/root'
+            assert !advancement.containsKey('display')
+            assert advancement.criteria.has_item.trigger == 'minecraft:inventory_changed'
+            assert advancement.criteria.has_item.conditions.items == [[items: ingredient]]
+            assert advancement.criteria.has_the_recipe.trigger == 'minecraft:recipe_unlocked'
+            assert advancement.criteria.has_the_recipe.conditions.recipe == id
+            assert advancement.requirements == [['has_item', 'has_the_recipe']]
+            assert advancement.rewards.recipes == [id]
+        }
+        new java.util.zip.ZipFile(tasks.jar.archiveFile.get().asFile).withCloseable { zip ->
+            assert zip.getEntry('META-INF/LICENSE') != null
+            assert zip.getEntry('META-INF/neoforge.mods.toml') != null
+            assert !zip.getInputStream(zip.getEntry('META-INF/neoforge.mods.toml')).text.contains('${mod_version}')
+            assert !zip.entries().toList().any { it.name.endsWith('.jar') || it.name.startsWith('dev/vectorcontrols/tests/') }
+        }
+        logger.lifecycle('Release resource checks passed: six recipe unlocks, metadata, license and clean packaging.')
+    }
+}
+tasks.named('check') { dependsOn tasks.named('verifyReleaseResources') }
+
+// Integration sources use Minecraft/NeoForge APIs as well as the main mod's APIs.
+sourceSets.test.compileClasspath += sourceSets.main.compileClasspath
+sourceSets.test.runtimeClasspath += sourceSets.main.runtimeClasspath
+
+// Server shutdown alone is not proof that the assertions passed.
+tasks.named('runRecipeTestServer') {
+    doLast {
+        def log = file('run-recipe-test/logs/latest.log')
+        if (!log.exists() || !log.text.contains('VECTOR_RECIPE_UNLOCK_TESTS_PASSED') || log.text.contains('VECTOR_RECIPE_UNLOCK_TESTS_FAILED')) {
+            throw new GradleException('Recipe unlock integration checks did not pass; inspect run-recipe-test/logs/latest.log')
+        }
+    }
+}
+
+neoForge.runs {
+    finishTestServer {
+        server()
+        gameDirectory = project.file('run-finish-test')
+        programArgument('--nogui')
+        systemProperty('vectorcontrols.finishSmoke', 'true')
+        sourceSet = sourceSets.test
+        loadedMods = [neoForge.mods.vectorcontrols, neoForge.mods.vectorcontrols_tests]
+    }
+}
+tasks.named('runFinishTestServer') {
+    doLast {
+        def log = file('run-finish-test/logs/latest.log')
+        if (!log.exists() || !log.text.contains('VECTOR_FINISH_TESTS_PASSED') || log.text.contains('VECTOR_FINISH_TESTS_FAILED'))
+            throw new GradleException('Underwater finish checks failed; inspect run-finish-test/logs/latest.log')
+    }
+}

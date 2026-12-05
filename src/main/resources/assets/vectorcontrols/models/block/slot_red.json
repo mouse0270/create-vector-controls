@@ -1,0 +1,77 @@
+{
+  "textures": {
+    "particle": "create:block/redstone_bridge",
+    "link": "create:block/redstone_bridge"
+  },
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "to": [
+        10,
+        10,
+        8.5
+      ],
+      "from": [
+        6,
+        6,
+        7.5
+      ],
+      "faces": {
+        "east": {
+          "texture": "#link",
+          "uv": [
+            11,
+            2,
+            13,
+            2.5
+          ]
+        },
+        "north": {
+          "texture": "#link",
+          "uv": [
+            11,
+            2,
+            13,
+            2.5
+          ]
+        },
+        "west": {
+          "texture": "#link",
+          "uv": [
+            11,
+            2,
+            13,
+            2.5
+          ]
+        },
+        "down": {
+          "texture": "#link",
+          "uv": [
+            11,
+            2,
+            13,
+            2.5
+          ]
+        },
+        "south": {
+          "texture": "#link",
+          "uv": [
+            11,
+            0,
+            13,
+            2
+          ]
+        },
+        "up": {
+          "texture": "#link",
+          "uv": [
+            11,
+            2,
+            13,
+            2.5
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "variants": {
+    "facing=south,grouped=true,andesite_finish=false": {
+      "model": "vectorcontrols:block/underwater/grouped",
+      "x": 90,
+      "y": 180
+    },
+    "facing=north,grouped=true,andesite_finish=true": {
+      "model": "vectorcontrols:block/underwater/grouped_andesite",
+      "x": 90
+    },
+    "facing=east,grouped=true,andesite_finish=false": {
+      "model": "vectorcontrols:block/underwater/grouped",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north,grouped=false,andesite_finish=true": {
+      "model": "vectorcontrols:block/underwater/block_andesite",
+      "x": 90
+    },
+    "facing=east,grouped=true,andesite_finish=true": {
+      "model": "vectorcontrols:block/underwater/grouped_andesite",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north,grouped=false,andesite_finish=false": {
+      "model": "vectorcontrols:block/underwater/block",
+      "x": 90
+    },
+    "facing=down,grouped=false,andesite_finish=true": {
+      "model": "vectorcontrols:block/underwater/block_andesite",
+      "x": 180
+    },
+    "facing=east,grouped=false,andesite_finish=true": {
+      "model": "vectorcontrols:block/underwater/block_andesite",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north,grouped=true,andesite_finish=false": {
+      "model": "vectorcontrols:block/underwater/grouped",
+      "x": 90
+    },
+    "facing=east,grouped=false,andesite_finish=false": {
+      "model": "vectorcontrols:block/underwater/block",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west,grouped=true,andesite_finish=true": {
+      "model": "vectorcontrols:block/underwater/grouped_andesite",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,grouped=false,andesite_finish=true": {
+      "model": "vectorcontrols:block/underwater/block_andesite",
+      "x": 90,
+      "y": 270
+    },
+    "facing=up,grouped=true,andesite_finish=false": {
+      "model": "vectorcontrols:block/underwater/grouped"
+    },
+    "facing=south,grouped=false,andesite_finish=false": {
+      "model": "vectorcontrols:block/underwater/block",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west,grouped=true,andesite_finish=false": {
+      "model": "vectorcontrols:block/underwater/grouped",
+      "x": 90,
+      "y": 270
+    },
+    "facing=up,grouped=true,andesite_finish=true": {
+      "model": "vectorcontrols:block/underwater/grouped_andesite"
+    },
+    "facing=south,grouped=false,andesite_finish=true": {
+      "model": "vectorcontrols:block/underwater/block_andesite",
+      "x": 90,
+      "y": 180
+    },
+    "facing=down,grouped=false,andesite_finish=false": {
+      "model": "vectorcontrols:block/underwater/block",
+      "x": 180
+    },
+    "facing=up,grouped=false,andesite_finish=true": {
+      "model": "vectorcontrols:block/underwater/block_andesite"
+    },
+    "facing=down,grouped=true,andesite_finish=false": {
+      "model": "vectorcontrols:block/underwater/grouped",
+      "x": 180
+    },
+    "facing=down,grouped=true,andesite_finish=true": {
+      "model": "vectorcontrols:block/underwater/grouped_andesite",
+      "x": 180
+    },
+    "facing=up,grouped=false,andesite_finish=false": {
+      "model": "vectorcontrols:block/underwater/block"
+    },
+    "facing=west,grouped=false,andesite_finish=false": {
+      "model": "vectorcontrols:block/underwater/block",
+      "x": 90,
+      "y": 270
+    },
+    "facing=south,grouped=true,andesite_finish=true": {
+      "model": "vectorcontrols:block/underwater/grouped_andesite",
+      "x": 90,
+      "y": 180
+    }
+  }
+}

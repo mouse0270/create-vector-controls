@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shapeless","category":"redstone","ingredients":[{"item":"aeronautics:andesite_propeller"},{"item":"create:redstone_link"},{"item":"create:redstone_link"},{"item":"create:redstone_link"},{"item":"create:redstone_link"},{"item":"create:precision_mechanism"}],"result":{"id":"vectorcontrols:andesite_propeller","count":1}}

@@ -1,0 +1,39 @@
+name: Bug report
+description: Report a reproducible problem with Vector Controls.
+title: "[Bug]: "
+body:
+  - type: textarea
+    id: versions
+    attributes:
+      label: Versions
+      description: Include Minecraft, NeoForge, Vector Controls, Create, Aeronautics/Simulated and Sable versions.
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Environment
+      options:
+        - Singleplayer
+        - Dedicated server / multiplayer
+        - Both
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include block type, mounting, shaft RPM, frequency/controller setup, and whether the craft is assembled or the propeller is grouped.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs, screenshots and other mods
+      description: Attach relevant latest.log or crash reports, screenshots, and your mod list. Remove personal information or credentials before uploading.

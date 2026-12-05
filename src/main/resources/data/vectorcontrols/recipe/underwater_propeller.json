@@ -1,0 +1,24 @@
+{
+  "category": "redstone",
+  "pattern": [
+    "CLC",
+    "LPL",
+    "CLC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "vectorcontrols:underwater_propeller"
+  },
+  "key": {
+    "P": {
+      "item": "create:precision_mechanism"
+    },
+    "L": {
+      "item": "create:redstone_link"
+    },
+    "C": {
+      "item": "minecraft:copper_ingot"
+    }
+  },
+  "type": "minecraft:crafting_shaped"
+}

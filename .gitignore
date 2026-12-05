@@ -1,0 +1,23 @@
+/build/
+/.gradle*/
+/.portable-checkout/
+/libs/
+/reference/
+/run-*/
+/backups/
+/review/
+/tools/*.jar
+*.log
+/run/
+
+# Machine-specific legacy launch helpers; portable builds use the Gradle wrapper.
+/prepare-client.ps1
+/prepare-smoke.ps1
+/tools/prepare-multiplayer.ps1
+/tools/watch-multiplayer.ps1
+# IDE state and local settings
+/.idea/
+/.vscode/
+*.iml
+/.env
+/.env.*

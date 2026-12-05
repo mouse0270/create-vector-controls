@@ -1,0 +1,18 @@
+{
+  "emissive_ambient": false,
+  "automatic_culling": false,
+  "loader": "neoforge:obj",
+  "model": "vectorcontrols:models/block/underwater/item.obj",
+  "parent": "minecraft:block/block",
+  "textures": {
+    "bronze": "create:block/andesite_block",
+    "shaft_end": "create:block/axis_top",
+    "shaft": "create:block/axis",
+    "body": "create:block/industrial_iron_block",
+    "metal": "minecraft:block/polished_deepslate",
+    "bolt": "minecraft:block/iron_block",
+    "particle": "create:block/andesite_block",
+    "rear": "minecraft:block/polished_andesite"
+  },
+  "mtl_override": "vectorcontrols:models/block/underwater/marine_andesite.mtl"
+}

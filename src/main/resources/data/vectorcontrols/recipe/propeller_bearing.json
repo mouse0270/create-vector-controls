@@ -1,0 +1,2 @@
+{"type":"minecraft:crafting_shapeless","category":"redstone","ingredients":[{"item":"aeronautics:propeller_bearing"},{"item":"create:redstone_link"},{"item":"create:redstone_link"},{"item":"create:redstone_link"},{"item":"create:redstone_link"},{"item":"create:precision_mechanism"}],"result":{"id":"vectorcontrols:propeller_bearing","count":1}}
+

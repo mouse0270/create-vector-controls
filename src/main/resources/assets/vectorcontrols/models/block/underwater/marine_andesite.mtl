@@ -1,0 +1,25 @@
+newmtl bronze
+Kd 1 1 1
+map_Kd create:block/andesite_block
+newmtl shaft_end
+Kd 1 1 1
+map_Kd create:block/axis_top
+newmtl shaft
+Kd 1 1 1
+map_Kd create:block/axis
+newmtl body
+Kd 1 1 1
+map_Kd create:block/industrial_iron_block
+newmtl metal
+Kd 1 1 1
+map_Kd minecraft:block/polished_deepslate
+newmtl bolt
+Kd 1 1 1
+map_Kd minecraft:block/iron_block
+newmtl particle
+Kd 1 1 1
+map_Kd create:block/andesite_block
+newmtl rear
+Kd 1 1 1
+map_Kd minecraft:block/polished_andesite
+

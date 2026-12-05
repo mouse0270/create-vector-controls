@@ -1,0 +1,8 @@
+const fs=require('fs'),zlib=require('zlib');
+function schematic(file,size,extra){const b=[];function byte(v){b.push(Buffer.from([v]))}function int(v){let x=Buffer.alloc(4);x.writeInt32BE(v);b.push(x)}function str(v){let x=Buffer.from(v),n=Buffer.alloc(2);n.writeUInt16BE(x.length);b.push(n,x)}function tag(t,k){byte(t);str(k)}function ints(k,a){tag(9,k);byte(3);int(a.length);a.forEach(int)}const blocks=[];for(let x=0;x<size;x++)for(let z=0;z<size;z++)blocks.push({pos:[x,0,z],state:(x+z)%2});blocks.push(...extra.map(pos=>({pos,state:2})));tag(10,'');tag(3,'DataVersion');int(3955);ints('size',[Math.max(size,10),5,Math.max(size,10)]);tag(9,'palette');byte(10);int(3);for(const name of ['minecraft:white_concrete','minecraft:snow_block','minecraft:andesite']){tag(8,'Name');str(name);byte(0)}tag(9,'blocks');byte(10);int(blocks.length);for(const o of blocks){ints('pos',o.pos);tag(3,'state');int(o.state);byte(0)}tag(9,'entities');byte(10);int(0);byte(0);fs.writeFileSync('src/main/resources/assets/vectorcontrols/ponder/'+file+'.nbt',zlib.gzipSync(Buffer.concat(b)));}
+let extra=[[4,2,4],[4,1,4],[5,1,9],[5,0,9],[4,0,9]];for(let y=1;y<=2;y++)for(let z=5;z<=9;z++)extra.push([4,y,z]);for(const x of [2,3,5,6])for(const z of [1,2])extra.push([x,1,z]);schematic('workbench',9,extra);
+// Reuse the control bench, adding the four mounting positions and immersion preview.
+for(let x=3;x<=4;x++)for(let y=2;y<=3;y++)for(let z=4;z<=4;z++)extra.push([x,y,z]);
+for(let x=2;x<=5;x++)for(let y=1;y<=4;y++)extra.push([x,y,3]);
+extra=[...new Map(extra.map(p=>[p.join(','),p])).values()];schematic('underwater',9,extra);
+

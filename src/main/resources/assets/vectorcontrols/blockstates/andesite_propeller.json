@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "aeronautics:block/andesite_propeller/block"
+    },
+    "facing=down": {
+      "model": "aeronautics:block/andesite_propeller/block",
+      "x": 180
+    },
+    "facing=west": {
+      "y": 270,
+      "model": "aeronautics:block/andesite_propeller/block",
+      "x": 90
+    },
+    "facing=north": {
+      "model": "aeronautics:block/andesite_propeller/block",
+      "x": 90
+    },
+    "facing=south": {
+      "y": 180,
+      "model": "aeronautics:block/andesite_propeller/block",
+      "x": 90
+    },
+    "facing=east": {
+      "y": 90,
+      "model": "aeronautics:block/andesite_propeller/block",
+      "x": 90
+    }
+  }
+}

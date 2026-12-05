@@ -1,0 +1,12 @@
+{
+  "priority": 1500,
+  "title": {
+    "text": { "translate": "vectorcontrols.simulated_section.vector_propellers" },
+    "background": "#dd252b2b",
+    "color": "#ffffe1a3",
+    "secondary_color": "#ffb89a60"
+  },
+  "sprite": "vectorcontrols:banner",
+  "only_animate_on_hover": true
+}
+

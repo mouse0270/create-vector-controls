@@ -1,0 +1,2 @@
+{"type":"minecraft:crafting_shapeless","category":"redstone","ingredients":[{"item":"aeronautics:gyroscopic_propeller_bearing"},{"item":"create:redstone_link"},{"item":"create:redstone_link"},{"item":"create:redstone_link"},{"item":"create:redstone_link"},{"item":"create:precision_mechanism"}],"result":{"id":"vectorcontrols:gyroscopic_propeller_bearing","count":1}}
+

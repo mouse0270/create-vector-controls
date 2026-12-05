@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Usage and compatibility guide
+    url: https://github.com/mouse0270/create-vector-controls/blob/main/docs/GUIDE.md
+    about: Read the controls, configuration and compatibility details.

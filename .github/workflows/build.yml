@@ -1,0 +1,53 @@
+name: Build
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: build-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    name: Build (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/wrapper-validation@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          cache-read-only: ${{ github.event_name == 'pull_request' }}
+      - name: Build and verify
+        shell: bash
+        run: bash gradlew build --no-daemon --console=plain
+      - name: Stage production artifact and checksum
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib, pathlib, shutil
+          jars = [p for p in pathlib.Path('build/libs').glob('*.jar') if not p.name.endswith(('-tests.jar', '-sources.jar', '-javadoc.jar'))]
+          assert len(jars) == 1, f'Expected one production JAR, found {jars}'
+          target = pathlib.Path('build/release')
+          target.mkdir(parents=True, exist_ok=True)
+          jar = jars[0]
+          shutil.copy2(jar, target / jar.name)
+          (target / 'SHA256SUMS.txt').write_text(hashlib.sha256(jar.read_bytes()).hexdigest() + '  ' + jar.name + chr(10), encoding='utf-8')
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: vector-controls-${{ runner.os }}
+          path: build/release/
+          if-no-files-found: error
+          retention-days: 14
+

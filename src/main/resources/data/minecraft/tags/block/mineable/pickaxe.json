@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "vectorcontrols:andesite_propeller",
+    "vectorcontrols:wooden_propeller",
+    "vectorcontrols:smart_propeller",
+    "vectorcontrols:propeller_bearing",
+    "vectorcontrols:gyroscopic_propeller_bearing",
+    "vectorcontrols:underwater_propeller"
+  ]
+}

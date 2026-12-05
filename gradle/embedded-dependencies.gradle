@@ -1,0 +1,34 @@
+import java.util.zip.ZipFile
+
+// Aeronautics and Sable distribute APIs inside JarJar bundles. Expose those JARs
+// only to javac; the mod loader loads them from the original bundles at runtime.
+abstract class ExtractEmbeddedJars extends DefaultTask {
+    @Classpath abstract ConfigurableFileCollection getArchives()
+    @OutputDirectory abstract DirectoryProperty getDestinationDirectory()
+    @TaskAction void extract() {
+        File out = destinationDirectory.get().asFile
+        out.mkdirs()
+        out.listFiles().findAll { it.isFile() && it.name.endsWith('.jar') }.each { java.nio.file.Files.delete(it.toPath()) }
+        def seen = new HashSet<String>()
+        Closure unpack
+        unpack = { File archive ->
+            new ZipFile(archive).withCloseable { zip ->
+                zip.entries().each { entry ->
+                    if (entry.name.startsWith('META-INF/jarjar/') && entry.name.endsWith('.jar')) {
+                        String name = new File(entry.name).name
+                        File target = new File(out, name)
+                        if (seen.add(name)) {
+                            target.bytes = zip.getInputStream(entry).withCloseable { it.bytes }
+                            unpack(target)
+                        }
+                    }
+                }
+            }
+        }
+        archives.each { unpack(it) }
+    }
+}
+tasks.register('extractEmbeddedDependencies', ExtractEmbeddedJars) {
+    archives.from(configurations.bundledMods)
+    destinationDirectory = layout.buildDirectory.dir('embedded-compile-dependencies')
+}
