@@ -4,6 +4,12 @@ Give your craft directional thrust with wireless steering for Create Aeronautics
 
 Power your propellers with shaft rotation, then steer with **Redstone Links** or a **Link Controller**. Combine analog signals for diagonal steering, or invert both axes to suit your build.
 
+## AI disclosure
+
+**This mod was developed with substantial use of generative AI, including OpenAI Codex.** AI was used to write and revise code, create design mockups, assist with original models and assets, prepare documentation, and develop and run automated checks.
+
+**mouse0270** directs the project, makes design decisions, performs in-game review, and approves releases. This disclosure applies to Vector Controls, not to its dependency mods or their creators.
+
 ## Features
 
 - **Six Vector blocks:** Andesite, Wooden, Smart and Underwater Propellers, plus Propeller and Gyroscopic Propeller Bearings.
