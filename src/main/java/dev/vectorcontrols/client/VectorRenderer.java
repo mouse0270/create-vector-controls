@@ -97,7 +97,8 @@ public final class VectorRenderer extends KineticBlockEntityRenderer<VectorPrope
     public static void renderSlots(dev.vectorcontrols.SteeringHost host,PoseStack pose,MultiBufferSource buffers,int light,int overlay) {
         var be=host.steeringEntity();
         if(host instanceof VectorPropellerEntity marine && !marine.isAssemblyLeader())return;
-        // Blue is frequency 1, red is frequency 2. Empty slots display only their mounting plate.
+        // Match Create Redstone Link after its blockstate rotation: red is first, blue is second.
+        // Keep saved frequency order and controller bindings unchanged.
         for(int channel=0;channel<4;channel++) for(int slot=0;slot<2;slot++) {
             Vector3d p=VectorPropellerBlock.slotPosition(host,channel,slot==0);
             Vector3d n=VectorPropellerBlock.channelNormal(host.getBlockDirection(),channel);
@@ -105,7 +106,7 @@ public final class VectorRenderer extends KineticBlockEntityRenderer<VectorPrope
             pose.pushPose();pose.translate(p.x,p.y,p.z);
             pose.mulPose(new Quaternionf().rotationTo(0,0,1,(float)n.x,(float)n.y,(float)n.z));
             pose.pushPose();pose.translate(-.5,-.5,-.5);
-            CachedBuffers.partial(slot==0?BLUE_SLOT:RED_SLOT,be.getBlockState()).light(light).renderInto(pose,buffers.getBuffer(RenderType.solid()));
+            CachedBuffers.partial(slot==0?RED_SLOT:BLUE_SLOT,be.getBlockState()).light(light).renderInto(pose,buffers.getBuffer(RenderType.solid()));
             pose.popPose();
             if(!stack.isEmpty()) {
                 pose.translate(0,0,.045);pose.scale(.22f,.22f,.22f);

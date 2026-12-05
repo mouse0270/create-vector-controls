@@ -6,7 +6,7 @@ Adds Vector Andesite, Vector Wooden, Vector Smart, and Vector Underwater Propell
 
 1. Craft with one matching Aeronautics propeller or propeller bearing, four Redstone Links, and one Precision Mechanism (shapeless). All six items are grouped in the Vector Propellers section of the Create Simulated creative tab, also remain in the Redstone tab, and are searchable by name.
 2. Connect rotation to the back of the propeller. The Aeronautics variants retain their original thrust, reversal, stress, and spin-down behavior. No FE or redstone throttle is required.
-3. Each of the four side faces has two frequency slots. Right-click each slot with an item to set its frequency; items are not consumed. The action bar identifies the channel and slot. Click with an empty hand to clear a slot. Blue plates mark the first frequency and red plates mark the second. Unconfigured slots are blank; hovering highlights the slot and shows its channel.
+3. Each of the four side faces has two frequency slots. Right-click each slot with an item to set its frequency; items are not consumed. The action bar identifies the channel and slot. Click with an empty hand to clear a slot. Red plates mark the first frequency and blue plates mark the second, matching Create Redstone Links. Unconfigured slots are blank; hovering highlights the slot and shows its channel.
 4. Configure transmitting Create Redstone Links with the same ordered item pairs. Signal strengths 0–15 request proportional steering. Left/Right and Down/Up oppose one another. Equal opposing strengths cancel. Removing the signal returns the head to center.
 5. The base and shaft remain fixed while the head and thrust tilt. Shaft RPM controls thrust magnitude. Crouch while wearing goggles to show assigned frequency pairs.
 

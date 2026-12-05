@@ -40,7 +40,7 @@ public final class SlotClientSmoke {
             var be=(VectorPropellerEntity)mc.level.getBlockEntity(POS);
             if(!(mc.hitResult instanceof BlockHitResult hit)||!hit.getBlockPos().equals(POS))throw new AssertionError("Camera does not target the test propeller");
             var selected=VectorPropellerBlock.slotAt(be.getBlockDirection(),hit.getDirection(),hit.getLocation().subtract(Vec3.atLowerCornerOf(POS)));
-            if(selected==null||selected.channel()!=0||!selected.first())throw new AssertionError("Hover doesn't select the first blue slot");
+            if(selected==null||selected.channel()!=0||!selected.first())throw new AssertionError("Hover doesn't select the first red slot");
             if(ticks==160&&!be.receivers[0].item(true).is(Items.DIAMOND))throw new AssertionError("Assigned item not synchronized");
             if(ticks!=160&&!be.receivers[0].item(true).isEmpty())throw new AssertionError("Empty slot contains a frequency item");
             String name=ticks==100?"slots-empty-hover.png":ticks==160?"slots-assigned-hover.png":"slots-cleared-hover.png";

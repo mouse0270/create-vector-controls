@@ -19,4 +19,6 @@
 - No dependency on Deep Seas or Propulsion.
 - Use only the `vectorcontrols` namespace and `vectorcontrols-server.toml` config. Removed pre-release registry aliases and the legacy config filename; current block IDs are unchanged.
 
+Fixed frequency plate colors to match Create Redstone Links: red is the first frequency and blue is the second. Saved frequency pairs and controller bindings are unchanged.
+
 This entry is unreleased. See the [draft release notes](docs/releases/0.1.0.md) and [release checklist](docs/RELEASE_CHECKLIST.md).

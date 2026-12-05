@@ -311,3 +311,10 @@ Rear material revision: replaced the rear iron perimeter with Create brass and t
 Only the `vectorcontrols` namespace and `vectorcontrols-server.toml` config are now supported. Removed the pre-release registry aliases, migration-only test/tool, and renamed the main Java class to `VectorControls`. Earlier migration validation entries below/above are historical and no longer describe supported behavior. Current block IDs and display names are unchanged.
 
 `clean build integrationTestJar runRecipeTestServer` passed: 196,846 steering assertions, recipe unlock integration checks, and release packaging checks. The packaging check now scans every JAR entry name and contents for the retired namespace. The dedicated server generated `vectorcontrols-server.toml`. Updated the profile and manual development-client production JARs; no test JAR was installed in either.
+
+
+## Frequency plate ordering correction (2026-12-05)
+
+Compared the installed Create 6.0.10 RedstoneLinkFrequencySlot offsets with its transmitter model, texture UVs, and blockstate rotations. The UP model rotates 180 degrees around Y, putting the red plate at the first-frequency offset (z=10.5/16). Our shared renderer had used blue for that first frequency. Corrected plate selection for all standalone and bearing variants; network keys, saved NBT, hit positions, and controller pairing are unchanged.
+
+`build` passed, including exhaustive steering and release-resource checks. Confirmed both bearing renderers use the corrected shared slot renderer. In-game visual review of this correction remains pending. The corrected production build is the candidate for the development client and draft beta release.
