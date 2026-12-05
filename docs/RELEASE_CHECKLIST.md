@@ -18,16 +18,16 @@
 
 ## Before publishing the first beta
 
-- [ ] mouse0270 manually reviews the latest Ponder scenes and underwater finishes.
-- [ ] Confirm release version 0.1.0 and first-beta label.
-- [ ] Build the final release commit and verify only the production JAR is attached.
-- [ ] Generate and verify SHA256SUMS.txt for that exact JAR.
+- [x] mouse0270 manually reviews the latest Ponder scenes and underwater finishes.
+- [x] Confirm release version 0.1.0 and first-beta label.
+- [x] Build the final release commit and verify only the production JAR is attached.
+- [x] Generate and verify SHA256SUMS.txt for that exact JAR.
 - [ ] Review dependency declarations and client/server requirements on the chosen hosting service.
 - [ ] Finalize screenshots and known limitations in the listing.
-- [ ] Create the v0.1.0 tag and publish the beta release after final review.
-- [ ] Mark the changelog entry released and replace the README's unpublished status.
+- [x] Create the v0.1.0 tag and publish the beta release after final review.
+- [x] Mark the changelog entry released and replace the README's unpublished status.
 
-No workflow publishes automatically. The release notes are a draft in the source tree; repository setup does not create a release or tag.
+Published the reviewed [0.1.0 beta](https://github.com/mouse0270/create-vector-controls/releases/tag/v0.1.0) on 2026-12-05 from `fab37f5`. No workflow publishes automatically. Remaining hosting/listing tasks apply to additional distribution on CurseForge or Modrinth.
 
 ## Further confidence testing
 

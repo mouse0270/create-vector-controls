@@ -4,7 +4,7 @@
 
 Wireless steering for Create Aeronautics propellers and bearings, plus a standalone underwater propeller. Power thrust with a shaft, steer with Redstone Links or a Link Controller, and invert both steering axes when your craft needs it.
 
-**First beta in preparation.** The source is available for testing; no public release is published yet. Manual visual review is still pending.
+**0.1.0 Beta is available.** [Download the first beta](https://github.com/mouse0270/create-vector-controls/releases/tag/v0.1.0). In-game review is complete; see the release notes for supported versions and known limitations.
 
 ## Features
 

@@ -21,4 +21,4 @@
 
 Fixed frequency plate colors to match Create Redstone Links: red is the first frequency and blue is the second. Saved frequency pairs and controller bindings are unchanged.
 
-This entry is unreleased. See the [draft release notes](docs/releases/0.1.0.md) and [release checklist](docs/RELEASE_CHECKLIST.md).
+Published on [GitHub](https://github.com/mouse0270/create-vector-controls/releases/tag/v0.1.0). See the [release notes](docs/releases/0.1.0.md) and [release checklist](docs/RELEASE_CHECKLIST.md).
