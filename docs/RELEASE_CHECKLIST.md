@@ -12,9 +12,9 @@
 
 ## Repository
 
-- [ ] Source pushed to mouse0270/create-vector-controls.
-- [ ] GitHub Actions build passes on Linux and Windows for the current commit.
-- [ ] Repository description, issues and source license visible.
+- [x] Source pushed to mouse0270/create-vector-controls.
+- [x] GitHub Actions build passes on Linux and Windows. [First clean-run evidence](https://github.com/mouse0270/create-vector-controls/actions/runs/47552293611).
+- [x] Repository description, issues and source license visible.
 
 ## Before publishing the first beta
 
@@ -32,3 +32,5 @@ No workflow publishes automatically. The release notes are a draft in the source
 ## Further confidence testing
 
 These remain separate from the completed local two-client check: internet latency/packet loss, prolonged flight and load tests, wider modpack/shader combinations, and additional translations. Keep unsupported or untested combinations explicit in the release description.
+
+
