@@ -3,7 +3,7 @@ package dev.vectorcontrols.client;
 import com.simibubi.create.content.redstone.link.controller.LinkedControllerClientHandler;
 import com.simibubi.create.foundation.utility.ControlsUtil;
 import dev.vectorcontrols.ControllerPairing;
-import dev.vectorcontrols.VectorPropellers;
+import dev.vectorcontrols.VectorControls;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -14,7 +14,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-@EventBusSubscriber(modid=VectorPropellers.ID,value=Dist.CLIENT)
+@EventBusSubscriber(modid=VectorControls.ID,value=Dist.CLIENT)
 public final class ControllerPairingClient {
     private static boolean pending;
     public static void begin(BlockPos pos) {

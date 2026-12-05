@@ -24,7 +24,7 @@ public final class BearingSmoke {
         if(!Boolean.getBoolean("vectorcontrols.bearingSmoke"))return;
         var level=event.getServer().overworld();
         try {
-            for(var block:java.util.List.of(VectorPropellers.BEARING_BLOCK.get(),VectorPropellers.GYRO_BEARING_BLOCK.get()))for(Direction facing:Direction.values()){
+            for(var block:java.util.List.of(VectorControls.BEARING_BLOCK.get(),VectorControls.GYRO_BEARING_BLOCK.get()))for(Direction facing:Direction.values()){
                 BlockPos pos=new BlockPos(0,110,0),nativePos=new BlockPos(0,110,6);
                 for(BlockPos p:BlockPos.betweenClosed(-3,107,-3,3,113,9))level.removeBlock(p,false);
                 var state=block.defaultBlockState().setValue(VectorBearingBlock.FACING,facing);
@@ -63,7 +63,7 @@ public final class BearingSmoke {
                 check(!be.isRunning()&&be.getMovedContraption()==null,"Disassembly clears entity");
                 Create.REDSTONE_LINK_NETWORK_HANDLER.removeFromNetwork(level,tx);
             }
-            for(var block:java.util.List.of(VectorPropellers.BEARING_BLOCK.get(),VectorPropellers.GYRO_BEARING_BLOCK.get())) {
+            for(var block:java.util.List.of(VectorControls.BEARING_BLOCK.get(),VectorControls.GYRO_BEARING_BLOCK.get())) {
                 BlockPos origin=new BlockPos(0,120,0);
                 for(BlockPos p:BlockPos.betweenClosed(-3,117,-3,5,124,3))level.removeBlock(p,false);
                 level.setBlockAndUpdate(origin,block.defaultBlockState().setValue(VectorBearingBlock.FACING,Direction.UP));

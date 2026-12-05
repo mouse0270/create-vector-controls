@@ -21,7 +21,7 @@ import com.simibubi.create.content.equipment.wrench.IWrenchable;
 public final class VectorSmartPropellerBlock extends VectorPropellerBlock {
     public VectorSmartPropellerBlock(Properties properties){super(properties);registerDefaultState(defaultBlockState().setValue(FACING,Direction.UP).setValue(BlockStateProperties.HORIZONTAL_AXIS,Direction.Axis.Z));}
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder){super.createBlockStateDefinition(builder);builder.add(BlockStateProperties.HORIZONTAL_AXIS);}
-     @Override public net.minecraft.world.level.block.entity.BlockEntityType<? extends dev.eriksonn.aeronautics.content.blocks.propeller.small.BasePropellerBlockEntity> getBlockEntityType(){return VectorPropellers.SMART_ENTITY.get();}
+     @Override public net.minecraft.world.level.block.entity.BlockEntityType<? extends dev.eriksonn.aeronautics.content.blocks.propeller.small.BasePropellerBlockEntity> getBlockEntityType(){return VectorControls.SMART_ENTITY.get();}
     public static BlockState nativeState(BlockState state){return AeroBlocks.SMART_PROPELLER.getDefaultState().setValue(SmartPropellerBlock.CEILING,state.getValue(FACING)==Direction.DOWN).setValue(BlockStateProperties.HORIZONTAL_AXIS,state.getValue(BlockStateProperties.HORIZONTAL_AXIS)).setValue(REVERSED,state.getValue(REVERSED));}
     @Override public BlockState getStateForPlacement(BlockPlaceContext context){
         BlockState nativeState=AeroBlocks.SMART_PROPELLER.get().getStateForPlacement(context);

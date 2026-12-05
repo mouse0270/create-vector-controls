@@ -16,7 +16,7 @@ import net.minecraft.world.phys.Vec3;
 public final class VectorBearingBlock extends GyroscopicPropellerBearingBlock {
     public final boolean gyroscopic;
     public VectorBearingBlock(Properties properties,boolean gyroscopic){super(properties);this.gyroscopic=gyroscopic;}
-    @Override public BlockEntityType<? extends GyroscopicPropellerBearingBlockEntity> getBlockEntityType(){return gyroscopic?VectorPropellers.GYRO_BEARING_ENTITY.get():VectorPropellers.BEARING_ENTITY.get();}
+    @Override public BlockEntityType<? extends GyroscopicPropellerBearingBlockEntity> getBlockEntityType(){return gyroscopic?VectorControls.GYRO_BEARING_ENTITY.get():VectorControls.BEARING_ENTITY.get();}
     private boolean configure(BlockState state,Level level,BlockPos pos,Player player,BlockHitResult hit,ItemStack stack){
         if(!player.mayBuild()||player.isShiftKeyDown()||!(level.getBlockEntity(pos) instanceof VectorBearingEntity be))return false;
         var slot=VectorPropellerBlock.slotAt(be.getBlockDirection(),hit.getDirection(),hit.getLocation().subtract(Vec3.atLowerCornerOf(pos)));

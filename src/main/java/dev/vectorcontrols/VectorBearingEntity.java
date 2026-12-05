@@ -31,7 +31,7 @@ public final class VectorBearingEntity extends GyroscopicPropellerBearingBlockEn
     private Vector3d lastSent=new Vector3d(0,0,1), clientTarget=new Vector3d(0,0,1);
     private boolean received;
     private double gyroPhysicsElapsed;
-    public VectorBearingEntity(BlockPos pos,BlockState state){super(((VectorBearingBlock)state.getBlock()).gyroscopic?VectorPropellers.GYRO_BEARING_ENTITY.get():VectorPropellers.BEARING_ENTITY.get(),pos,state);gyroBase.set(normal());}
+    public VectorBearingEntity(BlockPos pos,BlockState state){super(((VectorBearingBlock)state.getBlock()).gyroscopic?VectorControls.GYRO_BEARING_ENTITY.get():VectorControls.BEARING_ENTITY.get(),pos,state);gyroBase.set(normal());}
     public boolean isGyroscopic(){return ((VectorBearingBlock)getBlockState().getBlock()).gyroscopic;}
     public SmartBlockEntity steeringEntity(){return this;}
     public SteeringReceiver[] steeringReceivers(){return receivers;}
@@ -51,10 +51,10 @@ public final class VectorBearingEntity extends GyroscopicPropellerBearingBlockEn
     }
     @Override public void tick(){
         gyroPhysicsElapsed=0;
-        if(level.isClientSide)steering=Steering.advance(steering,clientTarget,VectorPropellers.SLEW.get(),.05);
+        if(level.isClientSide)steering=Steering.advance(steering,clientTarget,VectorControls.SLEW.get(),.05);
         else {
-            target=running&&!disassemblySlowdown?Steering.controls(receivers[0].power(),receivers[1].power(),receivers[2].power(),receivers[3].power(),steeringMode.getValue()==1,VectorPropellers.MAX_ANGLE.get()):new Vector3d(0,0,1);
-            if(Sable.HELPER.getContaining(this)==null)steering=Steering.advance(steering,target,VectorPropellers.SLEW.get(),.05);
+            target=running&&!disassemblySlowdown?Steering.controls(receivers[0].power(),receivers[1].power(),receivers[2].power(),receivers[3].power(),steeringMode.getValue()==1,VectorControls.MAX_ANGLE.get()):new Vector3d(0,0,1);
+            if(Sable.HELPER.getContaining(this)==null)steering=Steering.advance(steering,target,VectorControls.SLEW.get(),.05);
         }
         if(gyroBase.lengthSquared()>.01)tiltVector.set(gyroBase);
         super.tick();
@@ -74,7 +74,7 @@ public final class VectorBearingEntity extends GyroscopicPropellerBearingBlockEn
     }
     @Override public void sable$physicsTick(ServerSubLevel ship,RigidBodyHandle handle,double step){
         gyroPhysicsElapsed+=step;
-        steering=Steering.advance(steering,target,VectorPropellers.SLEW.get(),step);
+        steering=Steering.advance(steering,target,VectorControls.SLEW.get(),step);
         Vector3d base=new Vector3d(gyroBase), desired=normal();
         if(isGyroscopic()) {
             Vector3d gravity=DimensionPhysicsData.getGravity(level,Sable.HELPER.projectOutOfSubLevel(level,new Vector3d(worldPosition.getX()+.5,worldPosition.getY()+.5,worldPosition.getZ()+.5)));

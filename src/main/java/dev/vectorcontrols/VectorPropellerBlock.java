@@ -23,7 +23,7 @@ import java.util.List;
 
 public class VectorPropellerBlock extends BasePropellerBlock {
     public VectorPropellerBlock(Properties properties) { super(properties); }
-    @Override public BlockEntityType<? extends BasePropellerBlockEntity> getBlockEntityType() { return VectorPropellers.ENTITY.get(); }
+    @Override public BlockEntityType<? extends BasePropellerBlockEntity> getBlockEntityType() { return VectorControls.ENTITY.get(); }
     public static Vector3d channelNormal(Direction facing, int channel) {
         Vector3d f=new Vector3d(facing.getStepX(),facing.getStepY(),facing.getStepZ());
         Vector3d right=Steering.right(f), up=new Vector3d(right).cross(f).normalize();

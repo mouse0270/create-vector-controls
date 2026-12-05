@@ -17,9 +17,8 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 public final class PonderSmoke {
     private static int ticks;
     private static final String[] IDS={"andesite_propeller","wooden_propeller","smart_propeller","underwater_propeller","propeller_bearing","gyroscopic_propeller_bearing"};
-    private static ResourceLocation id(String path){return ResourceLocation.fromNamespaceAndPath(VectorPropellers.ID,path);}
+    private static ResourceLocation id(String path){return ResourceLocation.fromNamespaceAndPath(VectorControls.ID,path);}
     @SubscribeEvent public static void tick(ClientTickEvent.Post event){
-        if(Boolean.getBoolean("vectorcontrols.migrationOnly")){var client=Minecraft.getInstance();if(client.level!=null&&++ticks==80)client.stop();return;}
         if(!Boolean.getBoolean("vectorcontrols.ponderSmoke"))return;
         var mc=Minecraft.getInstance();if(mc.level==null||mc.player==null)return;
         ticks++;

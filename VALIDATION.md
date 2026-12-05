@@ -305,3 +305,9 @@ Rear material revision: replaced the rear iron perimeter with Create brass and t
 - GitHub Actions run https://github.com/mouse0270/create-vector-controls/actions/runs/47552293611 passed on both ubuntu-latest and windows-latest, from fresh hosted runners using JDK 21 and the checked-in wrapper. This extends the earlier local-only portable-build evidence to Linux and clean Windows CI.
 - Both jobs validated the wrapper, built the mod, ran the default steering/resource checks, staged only the production JAR plus SHA256SUMS.txt and uploaded development artifacts. Actions are pinned to verified upstream commit SHAs; workflow permissions are read-only and there is no automatic publishing job.
 - Local checks also validated YAML, documentation links, artifact/checksum generation and the source upload allowlist. Worlds, logs, copied dependencies, decompiled references, local launch helpers and test JARs are excluded from source upload. The gameplay implementation is unchanged.
+
+## Namespace cleanup (2026-12-05)
+
+Only the `vectorcontrols` namespace and `vectorcontrols-server.toml` config are now supported. Removed the pre-release registry aliases, migration-only test/tool, and renamed the main Java class to `VectorControls`. Earlier migration validation entries below/above are historical and no longer describe supported behavior. Current block IDs and display names are unchanged.
+
+`clean build integrationTestJar runRecipeTestServer` passed: 196,846 steering assertions, recipe unlock integration checks, and release packaging checks. The packaging check now scans every JAR entry name and contents for the retired namespace. The dedicated server generated `vectorcontrols-server.toml`. Updated the profile and manual development-client production JARs; no test JAR was installed in either.

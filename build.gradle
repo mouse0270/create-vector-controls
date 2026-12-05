@@ -101,6 +101,13 @@ tasks.register('verifyReleaseResources') {
             assert advancement.rewards.recipes == [id]
         }
         new java.util.zip.ZipFile(tasks.jar.archiveFile.get().asFile).withCloseable { zip ->
+            zip.entries().each { entry ->
+                assert !entry.name.toLowerCase(java.util.Locale.ROOT).contains('vectorpropellers')
+                if (!entry.directory) {
+                    def content = new String(zip.getInputStream(entry).bytes, java.nio.charset.StandardCharsets.ISO_8859_1)
+                    assert !content.toLowerCase(java.util.Locale.ROOT).contains('vectorpropellers') : "Legacy namespace in ${entry.name}"
+                }
+            }
             assert zip.getEntry('META-INF/LICENSE') != null
             assert zip.getEntry('META-INF/neoforge.mods.toml') != null
             assert !zip.getInputStream(zip.getEntry('META-INF/neoforge.mods.toml')).text.contains('${mod_version}')

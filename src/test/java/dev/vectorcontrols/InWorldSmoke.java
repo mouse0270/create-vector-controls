@@ -1,7 +1,7 @@
 package dev.vectorcontrols.tests;
 
 import dev.vectorcontrols.VectorPropellerEntity;
-import dev.vectorcontrols.VectorPropellers;
+import dev.vectorcontrols.VectorControls;
 
 import com.simibubi.create.Create;
 import com.simibubi.create.AllBlocks;
@@ -47,11 +47,11 @@ public final class InWorldSmoke {
             for(BlockPos p:BlockPos.betweenClosed(-2,97,-3,52,103,7)) {
                 if(!level.getBlockState(p).isAir())level.setBlockAndUpdate(p,Blocks.AIR.defaultBlockState());
             }
-            check(server.getRecipeManager().byKey(ResourceLocation.fromNamespaceAndPath(VectorPropellers.ID,"andesite_propeller")).isPresent(),"Crafting recipe loads");
+            check(server.getRecipeManager().byKey(ResourceLocation.fromNamespaceAndPath(VectorControls.ID,"andesite_propeller")).isPresent(),"Crafting recipe loads");
             int index=0;
             java.util.List<net.minecraft.world.level.block.state.BlockState> cases=new java.util.ArrayList<>();
-            for(var block:java.util.List.of(VectorPropellers.BLOCK.get(),VectorPropellers.WOODEN_BLOCK.get()))for(Direction facing:Direction.values())cases.add(block.defaultBlockState().setValue(BasePropellerBlock.FACING,facing));
-            for(Direction facing:new Direction[]{Direction.UP,Direction.DOWN})for(Direction.Axis axis:new Direction.Axis[]{Direction.Axis.X,Direction.Axis.Z})cases.add(VectorPropellers.SMART_BLOCK.get().defaultBlockState().setValue(BasePropellerBlock.FACING,facing).setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_AXIS,axis));
+            for(var block:java.util.List.of(VectorControls.BLOCK.get(),VectorControls.WOODEN_BLOCK.get()))for(Direction facing:Direction.values())cases.add(block.defaultBlockState().setValue(BasePropellerBlock.FACING,facing));
+            for(Direction facing:new Direction[]{Direction.UP,Direction.DOWN})for(Direction.Axis axis:new Direction.Axis[]{Direction.Axis.X,Direction.Axis.Z})cases.add(VectorControls.SMART_BLOCK.get().defaultBlockState().setValue(BasePropellerBlock.FACING,facing).setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_AXIS,axis));
             for(var state:cases) {
                 Direction facing=state.getValue(BasePropellerBlock.FACING);
                 BlockPos pos=new BlockPos(index++*8,100,0);

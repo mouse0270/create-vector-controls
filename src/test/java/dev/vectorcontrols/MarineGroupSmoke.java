@@ -19,7 +19,7 @@ public final class MarineGroupSmoke {
     private static int checks,shutdown=-1;
     private static void check(boolean value,String message){checks++;if(!value)throw new AssertionError(message);}
     public static void tick(net.neoforged.neoforge.event.tick.ServerTickEvent.Post event){if(shutdown>0&&--shutdown==0)event.getServer().halt(false);}
-    private static VectorPropellerEntity place(ServerLevel level,BlockPos pos,Direction facing){level.setBlockAndUpdate(pos,VectorPropellers.UNDERWATER_BLOCK.get().defaultBlockState().setValue(VectorPropellerBlock.FACING,facing));var be=(VectorPropellerEntity)level.getBlockEntity(pos);be.initialize();return be;}
+    private static VectorPropellerEntity place(ServerLevel level,BlockPos pos,Direction facing){level.setBlockAndUpdate(pos,VectorControls.UNDERWATER_BLOCK.get().defaultBlockState().setValue(VectorPropellerBlock.FACING,facing));var be=(VectorPropellerEntity)level.getBlockEntity(pos);be.initialize();return be;}
     private static void ticks(ServerLevel level,List<VectorPropellerEntity> list,int count){for(int i=0;i<count;i++){((net.minecraft.world.level.storage.ServerLevelData)level.getLevelData()).setGameTime(level.getGameTime()+1);for(var be:list)if(!be.isRemoved())be.tick();}}
     private static void clear(ServerLevel level){for(var pos:BlockPos.betweenClosed(-4,106,-4,8,116,8))level.setBlockAndUpdate(pos,Blocks.AIR.defaultBlockState());}
     private static void motor(ServerLevel level,BlockPos pos,Direction facing,int rpm){level.setBlockAndUpdate(pos,AllBlocks.CREATIVE_MOTOR.getDefaultState().setValue(VectorPropellerBlock.FACING,facing));var motor=(CreativeMotorBlockEntity)level.getBlockEntity(pos);motor.initialize();motor.generatedSpeed.setValue(rpm);}

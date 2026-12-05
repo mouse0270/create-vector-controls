@@ -29,7 +29,7 @@ public final class MarineFinishSmoke {
             int index=0;
             for(Direction facing:Direction.values()){
                 var anchor=new BlockPos(index++*12,100,0);
-                var state=VectorPropellers.UNDERWATER_BLOCK.get().defaultBlockState().setValue(VectorPropellerBlock.FACING,facing);
+                var state=VectorControls.UNDERWATER_BLOCK.get().defaultBlockState().setValue(VectorPropellerBlock.FACING,facing);
                 level.setBlockAndUpdate(anchor,state);
                 var be=MarineAssembly.member(level,anchor);be.initialize();
                 check(!be.getBlockState().getValue(UnderwaterPropellerBlock.ANDESITE_FINISH),"Brass default");

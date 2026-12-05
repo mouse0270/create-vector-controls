@@ -4,7 +4,7 @@ import com.simibubi.create.CreateClient;
 import com.simibubi.create.foundation.blockEntity.behaviour.ValueBox;
 import dev.vectorcontrols.VectorPropellerBlock;
 import dev.vectorcontrols.VectorPropellerEntity;
-import dev.vectorcontrols.VectorPropellers;
+import dev.vectorcontrols.VectorControls;
 import net.createmod.catnip.outliner.Outliner;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
@@ -19,7 +19,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import java.util.List;
 
-@EventBusSubscriber(modid=VectorPropellers.ID,value=Dist.CLIENT)
+@EventBusSubscriber(modid=VectorControls.ID,value=Dist.CLIENT)
 public final class SlotHover {
     private record OutlineKey(BlockPos pos,int channel,boolean first) {}
     @SubscribeEvent public static void tick(ClientTickEvent.Post event){

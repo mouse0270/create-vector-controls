@@ -40,7 +40,7 @@ public final class VectorRenderer extends KineticBlockEntityRenderer<VectorPrope
     public VectorRenderer(BlockEntityRendererProvider.Context context) {super(context);}
     static PartialModel model(BlockState state) { if(state.getBlock() instanceof dev.vectorcontrols.UnderwaterPropellerBlock)return state.getValue(dev.vectorcontrols.UnderwaterPropellerBlock.ANDESITE_FINISH)?(state.getValue(BasePropellerBlock.REVERSED)?WATER_ANDESITE_REVERSED:WATER_ANDESITE):(state.getValue(BasePropellerBlock.REVERSED)?WATER_REVERSED:WATER_ROTOR);
         if(state.getBlock() instanceof dev.vectorcontrols.VectorSmartPropellerBlock)return state.getValue(BasePropellerBlock.REVERSED)?AeroPartialModels.SMART_PROPELLER_REVERSED:AeroPartialModels.SMART_PROPELLER;
-        if(state.is(dev.vectorcontrols.VectorPropellers.WOODEN_BLOCK.get()))return state.getValue(BasePropellerBlock.REVERSED)?AeroPartialModels.WOODEN_PROPELLER_REVERSED:AeroPartialModels.WOODEN_PROPELLER;
+        if(state.is(dev.vectorcontrols.VectorControls.WOODEN_BLOCK.get()))return state.getValue(BasePropellerBlock.REVERSED)?AeroPartialModels.WOODEN_PROPELLER_REVERSED:AeroPartialModels.WOODEN_PROPELLER;
         return state.getValue(BasePropellerBlock.REVERSED)?AeroPartialModels.ANDESITE_PROPELLER_REVERSED:AeroPartialModels.ANDESITE_PROPELLER;
     }
     static float spin(VectorPropellerEntity be,float partial) {

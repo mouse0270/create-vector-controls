@@ -35,7 +35,7 @@ public final class VectorPropellerEntity extends AndesitePropellerBlockEntity im
     private volatile double slew = 120;
     private Vector3d lastSent = new Vector3d(0, 0, 1);
     private boolean received;
-    public VectorPropellerEntity(BlockPos pos, BlockState state) { super(state.getBlock() instanceof VectorSmartPropellerBlock?VectorPropellers.SMART_ENTITY.get():VectorPropellers.ENTITY.get(), pos, state); }
+    public VectorPropellerEntity(BlockPos pos, BlockState state) { super(state.getBlock() instanceof VectorSmartPropellerBlock?VectorControls.SMART_ENTITY.get():VectorControls.ENTITY.get(), pos, state); }
     public volatile MarineAssembly.Group assembly;
     long lastAssemblyScan=Long.MIN_VALUE;
     public boolean isAssemblyLeader(){return assembly==null||assembly.anchor().equals(worldPosition);}
@@ -49,10 +49,10 @@ public final class VectorPropellerEntity extends AndesitePropellerBlockEntity im
     private volatile double immersion;
     public double immersion(){return immersion;}
     public boolean isSmart(){return getBlockState().getBlock() instanceof VectorSmartPropellerBlock;}
-    public boolean isWooden(){return getBlockState().is(VectorPropellers.WOODEN_BLOCK.get());}
+    public boolean isWooden(){return getBlockState().is(VectorControls.WOODEN_BLOCK.get());}
     @Override protected Block getStressConfigKey() { return isSmart()?AeroBlocks.SMART_PROPELLER.get():isWooden()?AeroBlocks.WOODEN_PROPELLER.get():AeroBlocks.ANDESITE_PROPELLER.get(); }
-    @Override public double getConfigThrust(){return isUnderwater()?VectorPropellers.WATER_THRUST.get()*super.getConfigThrust():isSmart()?dev.eriksonn.aeronautics.config.AeroConfig.server().physics.smartPropellerThrust.get():isWooden()?dev.eriksonn.aeronautics.config.AeroConfig.server().physics.woodenPropellerThrust.get():super.getConfigThrust();}
-    @Override public double getConfigAirflow(){return isUnderwater()?VectorPropellers.WATER_THRUST.get()*super.getConfigAirflow():isSmart()?dev.eriksonn.aeronautics.config.AeroConfig.server().physics.smartPropellerAirflow.get():isWooden()?dev.eriksonn.aeronautics.config.AeroConfig.server().physics.woodenPropellerAirflow.get():super.getConfigAirflow();}
+    @Override public double getConfigThrust(){return isUnderwater()?VectorControls.WATER_THRUST.get()*super.getConfigThrust():isSmart()?dev.eriksonn.aeronautics.config.AeroConfig.server().physics.smartPropellerThrust.get():isWooden()?dev.eriksonn.aeronautics.config.AeroConfig.server().physics.woodenPropellerThrust.get():super.getConfigThrust();}
+    @Override public double getConfigAirflow(){return isUnderwater()?VectorControls.WATER_THRUST.get()*super.getConfigAirflow():isSmart()?dev.eriksonn.aeronautics.config.AeroConfig.server().physics.smartPropellerAirflow.get():isWooden()?dev.eriksonn.aeronautics.config.AeroConfig.server().physics.woodenPropellerAirflow.get():super.getConfigAirflow();}
     @Override public float getRadius(){return isUnderwater()?(assembly==null?.625f:1.25f):isWooden()?1.5f:super.getRadius();}
     @Override public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
         super.addBehaviours(behaviours);
@@ -101,11 +101,11 @@ public final class VectorPropellerEntity extends AndesitePropellerBlockEntity im
         if(isUnderwater()&&!level.isClientSide)MarineAssembly.refresh(this);
         previous = new Vector3d(steering);
         if (level.isClientSide) {
-            steering = Steering.advance(steering, clientTarget, VectorPropellers.SLEW.get(), .05);
+            steering = Steering.advance(steering, clientTarget, VectorControls.SLEW.get(), .05);
         } else {
             var controls=steeringReceivers();int west=controls[0].power(), east=controls[1].power(), down=controls[2].power(), up=controls[3].power();
-            target = Steering.controls(west,east,down,up,steeringMode.get()==SteeringModeSlot.Mode.INVERTED,VectorPropellers.MAX_ANGLE.get());
-            slew = VectorPropellers.SLEW.get();
+            target = Steering.controls(west,east,down,up,steeringMode.get()==SteeringModeSlot.Mode.INVERTED,VectorControls.MAX_ANGLE.get());
+            slew = VectorControls.SLEW.get();
             if (Sable.HELPER.getContaining(this) == null) steering = Steering.advance(steering, target, slew, .05);
             if (level.getGameTime() % 2 == 0 && steering.distanceSquared(lastSent) > 1e-10) {
                 lastSent = new Vector3d(steering); setChanged(); sendData();
@@ -140,7 +140,7 @@ public final class VectorPropellerEntity extends AndesitePropellerBlockEntity im
         var axis=direction();ship.logicalPose().transformNormal(axis);
         return WaterPropulsion.flowScaling(flow,velocity.dot(axis));
     }
-    @Override public double getScaledThrust(){return isUnderwater()?-getThrust()*getAirflowScaling()*(VectorPropellers.WATER_PRESSURE.get()?getCurrentAirPressure():1):super.getScaledThrust();}
+    @Override public double getScaledThrust(){return isUnderwater()?-getThrust()*getAirflowScaling()*(VectorControls.WATER_PRESSURE.get()?getCurrentAirPressure():1):super.getScaledThrust();}
     @Override protected void addStressImpactStats(List<Component> tooltip,float impact){
         // Aggregate the display only: the network already charges all four members.
         super.addStressImpactStats(tooltip,isUnderwater()&&assembly!=null?impact*4:impact);

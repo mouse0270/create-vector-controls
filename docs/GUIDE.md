@@ -10,7 +10,7 @@ Adds Vector Andesite, Vector Wooden, Vector Smart, and Vector Underwater Propell
 4. Configure transmitting Create Redstone Links with the same ordered item pairs. Signal strengths 0–15 request proportional steering. Left/Right and Down/Up oppose one another. Equal opposing strengths cancel. Removing the signal returns the head to center.
 5. The base and shaft remain fixed while the head and thrust tilt. Shaft RPM controls thrust magnitude. Crouch while wearing goggles to show assigned frequency pairs.
 
-The default single-axis limit is 30 degrees and the slew rate is 120 degrees/second. Diagonal signals reproduce Propulsion 2.1's normalized-vector behavior, so full input on both axes tilts farther than 30 degrees overall. NeoForge generates `config/vectorpropellers-server.toml`; per-world server-config overrides may also apply. These server settings are synchronized to clients.
+The default single-axis limit is 30 degrees and the slew rate is 120 degrees/second. Diagonal signals reproduce Propulsion 2.1's normalized-vector behavior, so full input on both axes tilts farther than 30 degrees overall. NeoForge generates `config/vectorcontrols-server.toml`; per-world server-config overrides may also apply. These server settings are synchronized to clients.
 
 Frequency receivers use Create's link range and Sable's physical world coordinates, so moving ships do not use their distant internal storage coordinates for range checks. Completely unconfigured channels are inactive. Live strengths are re-read after loading; only frequency assignments and the head pose are saved.
 
@@ -91,7 +91,7 @@ This is a manual block replacement, not a saved-block ID migration. Differences 
 
 ## Localization and release preparation
 
-The public mod name is **Create: Vector Controls**; the saved-data namespace is `vectorcontrols`. Block IDs use descriptive paths such as `vectorcontrols:andesite_propeller`. Compatibility aliases resolve the old `vectorpropellers:vector_*` block, item, and block-entity IDs to the new registrations. Display names remain unchanged. The server config intentionally retains `vectorpropellers-server.toml` so existing settings continue to load. All six block names start with Vector. The Create Simulated section intentionally keeps the shorter **Vector Propellers** label.
+The public mod name is **Create: Vector Controls**; the sole saved-data namespace is `vectorcontrols`. Block IDs use descriptive paths such as `vectorcontrols:andesite_propeller`. Display names remain unchanged. The server config is `vectorcontrols-server.toml`. All six block names start with Vector. The Create Simulated section intentionally keeps the shorter **Vector Propellers** label.
 
 English strings live in `src/main/resources/assets/vectorcontrols/lang/en_us.json`. To contribute another language, add its Minecraft locale file alongside it (for example `de_de.json`). Translate values only; keep keys, `%s`/indexed placeholders, escaped `%%`, and Create's `_highlight_` markers intact. Omitted entries fall back to English. Direction labels, frequency feedback, block names, summaries, and goggles text are translatable. Saved NBT channel names (`Left`, `Right`, `Down`, `Up`) are identifiers and must not be translated. Only English is currently supplied.
 
@@ -119,7 +119,7 @@ Control scenes place the propeller above the center square of a 9x9 base. The ca
 
 The six canonical block/item IDs are `vectorcontrols:andesite_propeller`, `vectorcontrols:wooden_propeller`, `vectorcontrols:smart_propeller`, `vectorcontrols:underwater_propeller`, `vectorcontrols:propeller_bearing`, and `vectorcontrols:gyroscopic_propeller_bearing`. Their visible Vector names are unchanged.
 
-Replace the old vector-propellers JAR with vector-controls; do not install both. Legacy registry aliases retain compatibility with the old `vectorpropellers:vector_*` IDs for saved blocks, inventory items, and block entities. The existing `vectorpropellers-server.toml` filename is intentionally retained to preserve configuration values. Custom resource packs and datapacks should update references to the new namespace; registry aliases do not rename external resource files or scripts.
+Replace the old add-on JAR with vector-controls; do not install both. Legacy development block, item, and block-entity IDs are no longer remapped. Back up older development worlds before upgrading. Current `vectorcontrols` IDs remain unchanged. The server reads only `vectorcontrols-server.toml`; manually transfer custom settings if needed. Custom resource packs, datapacks, and scripts must use the current namespace.
 
 ### Multiplayer regression harness
 

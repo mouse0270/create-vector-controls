@@ -17,6 +17,6 @@
 
 - Minecraft 1.21.1 / NeoForge; requires Create, Aeronautics/Simulated and Sable on client and server.
 - No dependency on Deep Seas or Propulsion.
-- Namespace `vectorcontrols`; legacy development IDs resolve through registry aliases. The existing `vectorpropellers-server.toml` config filename is retained.
+- Use only the `vectorcontrols` namespace and `vectorcontrols-server.toml` config. Removed pre-release registry aliases and the legacy config filename; current block IDs are unchanged.
 
 This entry is unreleased. See the [draft release notes](docs/releases/0.1.0.md) and [release checklist](docs/RELEASE_CHECKLIST.md).

@@ -16,8 +16,8 @@ import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import java.util.function.Supplier;
 
-@Mod(VectorPropellers.ID)
-public final class VectorPropellers {
+@Mod(VectorControls.ID)
+public final class VectorControls {
     public static final String ID = "vectorcontrols";
     private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ID);
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ID);
@@ -57,21 +57,13 @@ public final class VectorPropellers {
         WATER_THRUST = b.comment("Multiplier of Aeronautics andesite thrust and flow. Deep Seas default is 3. Replaces underwaterThrust.").defineInRange("underwaterPowerMultiplier", 3.0, 0.0, 10000.0);
         WATER_PRESSURE = b.comment("Match Deep Seas Sable pressure scaling; disable for pressure-independent water thrust.").define("underwaterPressureScaling", true); CONFIG = b.build();
     }
-    public VectorPropellers(IEventBus bus, ModContainer container) {
-        // Keep pre-release development saves readable while writing only the new IDs.
-        for(String name:java.util.List.of("andesite_propeller","wooden_propeller","smart_propeller","underwater_propeller","propeller_bearing","gyroscopic_propeller_bearing")){
-            var oldId=net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("vectorpropellers","vector_"+name);
-            var newId=net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(ID,name);
-            BLOCKS.addAlias(oldId,newId);ITEMS.addAlias(oldId,newId);
-        }
-        for(String name:java.util.List.of("andesite_propeller","smart_propeller","propeller_bearing","gyroscopic_propeller_bearing"))
-            ENTITIES.addAlias(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("vectorpropellers","vector_"+name),net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(ID,name));
+    public VectorControls(IEventBus bus, ModContainer container) {
         BLOCKS.register(bus); ITEMS.register(bus); ENTITIES.register(bus);
         var section=net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(ID,"vector_propellers");
         var simulatedTab=new dev.simulated_team.simulated.registrate.SimulatedRegistrate(section,ID);
         for(String name:java.util.List.of("andesite_propeller","wooden_propeller","smart_propeller","underwater_propeller","propeller_bearing","gyroscopic_propeller_bearing"))
             simulatedTab.addExtraItem(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(ID,name));
-        container.registerConfig(ModConfig.Type.SERVER, CONFIG, "vectorpropellers-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, CONFIG, "vectorcontrols-server.toml");
         bus.addListener(ControllerPairing::register);
         bus.addListener((BuildCreativeModeTabContentsEvent event) -> {
             if (event.getTabKey() == CreativeModeTabs.REDSTONE_BLOCKS) { event.accept(ITEM.get()); event.accept(WOODEN_ITEM.get()); event.accept(SMART_ITEM.get()); event.accept(UNDERWATER_ITEM.get()); event.accept(BEARING_ITEM.get()); event.accept(GYRO_BEARING_ITEM.get()); }

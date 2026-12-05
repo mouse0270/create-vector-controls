@@ -39,7 +39,7 @@ public final class IconPhotos {
         private final VectorPropellerEntity be;
         Preview() {
             super(Component.literal("Vector Andesite icon preview"));
-            var state=VectorPropellers.BLOCK.get().defaultBlockState().setValue(VectorPropellerBlock.FACING,Direction.SOUTH);
+            var state=VectorControls.BLOCK.get().defaultBlockState().setValue(VectorPropellerBlock.FACING,Direction.SOUTH);
             be=new VectorPropellerEntity(BlockPos.ZERO,state);
             be.setLevel(Minecraft.getInstance().level);be.initialize();
         }

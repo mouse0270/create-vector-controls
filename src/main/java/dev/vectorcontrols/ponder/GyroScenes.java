@@ -22,7 +22,7 @@ public final class GyroScenes {
         s.title("gyro_stabilization","Gyroscopic leveling and wireless steering");
         s.configureBasePlate(0,0,9);s.scaleSceneView(.8f);s.setSceneOffsetY(-2);
         s.showBasePlate();
-        s.world().setBlock(BEARING,VectorPropellers.GYRO_BEARING_BLOCK.get().defaultBlockState().setValue(BlockStateProperties.FACING,Direction.UP),false);
+        s.world().setBlock(BEARING,VectorControls.GYRO_BEARING_BLOCK.get().defaultBlockState().setValue(BlockStateProperties.FACING,Direction.UP),false);
         var hull=util.select().fromTo(2,1,2,6,2,6).add(util.select().fromTo(3,3,3,4,3,5)).add(util.select().position(BEARING));
         var ship=s.world().showIndependentSection(hull,Direction.DOWN);
         var rotor=s.world().showIndependentSection(util.select().fromTo(1,5,1,7,5,7),Direction.DOWN);

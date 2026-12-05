@@ -20,7 +20,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import java.util.WeakHashMap;
 
-@EventBusSubscriber(modid=VectorPropellers.ID)
+@EventBusSubscriber(modid=VectorControls.ID)
 public final class ControllerPairing {
     private record Selection(BlockPos pos,int channel,InteractionHand hand,net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dimension,long expires) {}
     private static final WeakHashMap<ServerPlayer,Selection> pending=new WeakHashMap<>();
@@ -51,7 +51,7 @@ public final class ControllerPairing {
         player.getInventory().setChanged();
     }
     public record Bind(int button) implements CustomPacketPayload {
-        public static final Type<Bind> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath(VectorPropellers.ID,"controller_bind"));
+        public static final Type<Bind> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath(VectorControls.ID,"controller_bind"));
         public static final StreamCodec<FriendlyByteBuf,Bind> CODEC=StreamCodec.of((buf,p)->buf.writeVarInt(p.button()),buf->new Bind(buf.readVarInt()));
         @Override public Type<Bind> type(){return TYPE;}
     }

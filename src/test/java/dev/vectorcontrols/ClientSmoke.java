@@ -6,7 +6,7 @@ import com.simibubi.create.content.kinetics.motor.CreativeMotorBlockEntity;
 import com.simibubi.create.content.redstone.link.IRedstoneLinkable;
 import com.simibubi.create.content.redstone.link.RedstoneLinkNetworkHandler.Frequency;
 import dev.vectorcontrols.VectorPropellerEntity;
-import dev.vectorcontrols.VectorPropellers;
+import dev.vectorcontrols.VectorControls;
 import dev.eriksonn.aeronautics.content.blocks.propeller.small.BasePropellerBlock;
 import net.createmod.catnip.data.Couple;
 import net.minecraft.client.Minecraft;
@@ -37,7 +37,7 @@ public final class ClientSmoke {
             for(int x=-7;x<=7;x++)for(int z=-2;z<=2;z++)level.setBlockAndUpdate(new BlockPos(x,98,z),Blocks.SMOOTH_STONE.defaultBlockState());
             for(int i=0;i<3;i++) {
                 BlockPos pos=new BlockPos((i-1)*4,100,0);
-                level.setBlockAndUpdate(pos,VectorPropellers.BLOCK.get().defaultBlockState().setValue(BasePropellerBlock.FACING,Direction.SOUTH));
+                level.setBlockAndUpdate(pos,VectorControls.BLOCK.get().defaultBlockState().setValue(BasePropellerBlock.FACING,Direction.SOUTH));
                 var prop=(VectorPropellerEntity)level.getBlockEntity(pos);prop.initialize();
                 level.setBlockAndUpdate(pos.north(),AllBlocks.CREATIVE_MOTOR.getDefaultState().setValue(BasePropellerBlock.FACING,Direction.SOUTH));
                 var motor=(CreativeMotorBlockEntity)level.getBlockEntity(pos.north());motor.initialize();motor.generatedSpeed.setValue(16);

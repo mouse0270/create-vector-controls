@@ -1,6 +1,6 @@
 package dev.vectorcontrols.ponder;
 
-import dev.vectorcontrols.VectorPropellers;
+import dev.vectorcontrols.VectorControls;
 import net.createmod.ponder.api.registration.PonderPlugin;
 import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
 import net.minecraft.resources.ResourceLocation;
@@ -54,17 +54,17 @@ public final class VectorPonderPlugin implements PonderPlugin {
         helper.registerSharedText("water.wet","Submerge the blades to produce underwater thrust. Partly exposed blades produce less thrust; dry blades produce none.");
         helper.registerSharedText("water.split","Removing a member splits the assembly. Only the propeller connected to the shaft keeps spinning.");
     }
-    public String getModId(){return VectorPropellers.ID;}
+    public String getModId(){return VectorControls.ID;}
     public void registerScenes(PonderSceneRegistrationHelper<ResourceLocation> helper){
         for(String block:new String[]{"andesite_propeller","wooden_propeller","smart_propeller","underwater_propeller","propeller_bearing","gyroscopic_propeller_bearing"}){
-            var id=ResourceLocation.fromNamespaceAndPath(VectorPropellers.ID,block);
+            var id=ResourceLocation.fromNamespaceAndPath(VectorControls.ID,block);
             helper.addStoryBoard(id,"workbench",(scene,util)->VectorScenes.pairing(scene,util,net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(id)));
             helper.addStoryBoard(id,"workbench",(scene,util)->VectorScenes.analog(scene,util,net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(id)));
             helper.addStoryBoard(id,"workbench",(scene,util)->VectorScenes.inversion(scene,util,net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(id)));
         }
-        helper.addStoryBoard(ResourceLocation.fromNamespaceAndPath(VectorPropellers.ID,"gyroscopic_propeller_bearing"),ResourceLocation.fromNamespaceAndPath("aeronautics","gyroscopic_propeller_bearing/helicopter"),GyroScenes::stabilize);
-        helper.addStoryBoard(ResourceLocation.fromNamespaceAndPath(VectorPropellers.ID,"underwater_propeller"),"underwater",VectorScenes::underwater);
-        helper.addStoryBoard(ResourceLocation.fromNamespaceAndPath(VectorPropellers.ID,"underwater_propeller"),"underwater",VectorScenes::finishes);
+        helper.addStoryBoard(ResourceLocation.fromNamespaceAndPath(VectorControls.ID,"gyroscopic_propeller_bearing"),ResourceLocation.fromNamespaceAndPath("aeronautics","gyroscopic_propeller_bearing/helicopter"),GyroScenes::stabilize);
+        helper.addStoryBoard(ResourceLocation.fromNamespaceAndPath(VectorControls.ID,"underwater_propeller"),"underwater",VectorScenes::underwater);
+        helper.addStoryBoard(ResourceLocation.fromNamespaceAndPath(VectorControls.ID,"underwater_propeller"),"underwater",VectorScenes::finishes);
     }
 }
 

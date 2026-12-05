@@ -1,6 +1,6 @@
 package dev.vectorcontrols.tests;
 
-import dev.vectorcontrols.VectorPropellers;
+import dev.vectorcontrols.VectorControls;
 import dev.vectorcontrols.VectorPropellerEntity;
 import dev.vectorcontrols.VectorPropellerBlock;
 import net.minecraft.client.Minecraft;
@@ -31,7 +31,7 @@ public final class SlotClientSmoke {
             var server=mc.getSingleplayerServer();var level=server.overworld();
             level.setDayTime(6000);
             level.removeBlock(POS,false);
-            level.setBlockAndUpdate(POS,VectorPropellers.BLOCK.get().defaultBlockState().setValue(VectorPropellerBlock.FACING,Direction.NORTH));
+            level.setBlockAndUpdate(POS,VectorControls.BLOCK.get().defaultBlockState().setValue(VectorPropellerBlock.FACING,Direction.NORTH));
             var p=server.getPlayerList().getPlayers().getFirst();p.setGameMode(GameType.CREATIVE);
             p.getAbilities().flying=true;p.onUpdateAbilities();
             p.connection.teleport(-1.4,100.65625-p.getEyeHeight(),1.45,-115.6f,0);

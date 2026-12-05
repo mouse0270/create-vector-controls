@@ -23,10 +23,10 @@ public final class WaterSmoke {
         var level=event.getServer().overworld();var pos=new BlockPos(0,110,0);
         try {
             check(!net.neoforged.fml.ModList.get().isLoaded("create_submarine"),"Tests run without Deep Seas");
-            check(event.getServer().getRecipeManager().byKey(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(VectorPropellers.ID,"underwater_propeller")).isPresent(),"Standalone recipe loads");
+            check(event.getServer().getRecipeManager().byKey(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(VectorControls.ID,"underwater_propeller")).isPresent(),"Standalone recipe loads");
             for(Direction face:Direction.values()){
                 for(BlockPos p:BlockPos.betweenClosed(-3,107,-3,3,113,3))level.setBlock(p,Blocks.AIR.defaultBlockState(),2);
-                var state=VectorPropellers.UNDERWATER_BLOCK.get().defaultBlockState().setValue(VectorPropellerBlock.FACING,face);
+                var state=VectorControls.UNDERWATER_BLOCK.get().defaultBlockState().setValue(VectorPropellerBlock.FACING,face);
                 level.setBlockAndUpdate(pos,state);var be=(VectorPropellerEntity)level.getBlockEntity(pos);be.initialize();
                 check(be.isUnderwater(),"Registered marine entity "+face);
                 for(var receiver:be.receivers)check(receiver.item(true).isEmpty()&&receiver.item(false).isEmpty(),"Empty frequencies");
@@ -56,7 +56,7 @@ public final class WaterSmoke {
             }
             // A half-filled disk produces partial power; lava never counts as water.
             for(BlockPos p:BlockPos.betweenClosed(-3,107,-3,3,113,3))level.setBlock(p,Blocks.AIR.defaultBlockState(),2);
-            var state=VectorPropellers.UNDERWATER_BLOCK.get().defaultBlockState().setValue(VectorPropellerBlock.FACING,Direction.NORTH);
+            var state=VectorControls.UNDERWATER_BLOCK.get().defaultBlockState().setValue(VectorPropellerBlock.FACING,Direction.NORTH);
             level.setBlockAndUpdate(pos,state);var be=(VectorPropellerEntity)level.getBlockEntity(pos);be.initialize();
             level.setBlock(pos, state.setValue(BlockStateProperties.WATERLOGGED,true),2);
             check(WaterPropulsion.immersion(be)>0&&WaterPropulsion.immersion(be)<1,"Partial disk immersion");

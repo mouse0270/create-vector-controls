@@ -192,7 +192,7 @@ public final class VectorScenes {
         var s=setup(builder,util,"underwater_assembly","Building a 2x2 underwater propeller");
         var anchor=HEAD.west();var group=new MarineAssembly.Group(anchor,FACE);
         var center=new Vec3(4,3,4);
-        var state=VectorPropellers.UNDERWATER_BLOCK.get().defaultBlockState().setValue(VectorPropellerBlock.FACING,FACE);
+        var state=VectorControls.UNDERWATER_BLOCK.get().defaultBlockState().setValue(VectorPropellerBlock.FACING,FACE);
         for(var p:group.members()){
             s.world().setBlock(p,state,false);s.world().showSection(util.select().position(p),Direction.DOWN);s.idle(20);
         }
@@ -235,7 +235,7 @@ public final class VectorScenes {
     /** Reuses the control workbench and its drive; finish changes never alter RPM or channels. */
     public static void finishes(SceneBuilder builder,SceneBuildingUtil util){
         var s=setup(builder,util,"underwater_finishes","Changing underwater propeller finishes");
-        single(s,util,VectorPropellers.UNDERWATER_BLOCK.get());configureChannels(s);
+        single(s,util,VectorControls.UNDERWATER_BLOCK.get());configureChannels(s);
         // Front-left housing corner, clear of both the hub and frequency plates.
         var housing=Vec3.atLowerCornerOf(HEAD).add(.08,.82,.18);
         text(s,"finish.intro",housing,70);
@@ -249,7 +249,7 @@ public final class VectorScenes {
         text(s,"finish.plates",plate,80);
 
         var group=new MarineAssembly.Group(HEAD.west(),FACE);
-        var state=VectorPropellers.UNDERWATER_BLOCK.get().defaultBlockState().setValue(VectorPropellerBlock.FACING,FACE);
+        var state=VectorControls.UNDERWATER_BLOCK.get().defaultBlockState().setValue(VectorPropellerBlock.FACING,FACE);
         for(var pos:group.members())if(!pos.equals(HEAD)){
             s.world().setBlock(pos,state,false);s.world().showSection(util.select().position(pos),Direction.DOWN);s.idle(10);
         }

@@ -27,7 +27,7 @@ public final class PropellerPhotos {
                 var level=mc.getSingleplayerServer().overworld();var player=mc.getSingleplayerServer().getPlayerList().getPlayers().getFirst();
                 player.setGameMode(GameType.SPECTATOR);level.setDayTime(6000);level.setWeatherParameters(6000,0,false,false);
                 for(BlockPos pos:BlockPos.betweenClosed(-5,145,-5,26,156,6))level.setBlock(pos,Blocks.AIR.defaultBlockState(),2);
-                var state=VectorPropellers.UNDERWATER_BLOCK.get().defaultBlockState().setValue(VectorPropellerBlock.FACING,Direction.NORTH);
+                var state=VectorControls.UNDERWATER_BLOCK.get().defaultBlockState().setValue(VectorPropellerBlock.FACING,Direction.NORTH);
                 if(Boolean.getBoolean("vectorcontrols.photoAndesite"))state=state.setValue(dev.vectorcontrols.UnderwaterPropellerBlock.ANDESITE_FINISH,true);
                 level.setBlockAndUpdate(new BlockPos(0,150,0),state);
                 for(int x=20;x<22;x++)for(int y=150;y<152;y++)level.setBlockAndUpdate(new BlockPos(x,y,0),state);
@@ -49,7 +49,7 @@ public final class PropellerPhotos {
             for(var quad:model.getQuads(state,null,net.minecraft.util.RandomSource.create(0)))sprites.add(quad.getSprite().contents().name().toString());
             System.out.println("FINISH_CLIENT_SPRITES: "+sprites);
             if(!state.getValue(UnderwaterPropellerBlock.ANDESITE_FINISH)||sprites.contains("create:block/brass_block"))throw new AssertionError("Andesite housing model mismatch");
-            var item=new net.minecraft.world.item.ItemStack(VectorPropellers.UNDERWATER_ITEM.get());
+            var item=new net.minecraft.world.item.ItemStack(VectorControls.UNDERWATER_ITEM.get());
             var brassModel=mc.getItemRenderer().getModel(item,mc.level,mc.player,0);
             item.set(net.minecraft.core.component.DataComponents.BLOCK_STATE,net.minecraft.world.item.component.BlockItemStateProperties.EMPTY.with(UnderwaterPropellerBlock.ANDESITE_FINISH,true));
             var greyModel=mc.getItemRenderer().getModel(item,mc.level,mc.player,0);

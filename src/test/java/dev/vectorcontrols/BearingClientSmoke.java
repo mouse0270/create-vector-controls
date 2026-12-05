@@ -23,7 +23,7 @@ public final class BearingClientSmoke {
             var level=mc.getSingleplayerServer().overworld();var player=mc.getSingleplayerServer().getPlayerList().getPlayers().getFirst();
             for(BlockPos p:BlockPos.betweenClosed(-4,97,-4,12,105,8))level.removeBlock(p,false);
             for(int index=0;index<2;index++){
-                var pos=new BlockPos(index*6,100,0);var block=index==0?VectorPropellers.BEARING_BLOCK.get():VectorPropellers.GYRO_BEARING_BLOCK.get();
+                var pos=new BlockPos(index*6,100,0);var block=index==0?VectorControls.BEARING_BLOCK.get():VectorControls.GYRO_BEARING_BLOCK.get();
                 level.setBlockAndUpdate(pos,block.defaultBlockState().setValue(VectorBearingBlock.FACING,Direction.UP));
                 var be=(VectorBearingEntity)level.getBlockEntity(pos);be.initialize();
                 player.teleportTo(pos.getX()+.5,100,pos.getZ()-1);var controller=com.simibubi.create.AllItems.LINKED_CONTROLLER.asStack();player.setItemInHand(InteractionHand.MAIN_HAND,controller);

@@ -81,7 +81,7 @@ public final class MultiplayerSmoke {
     private static void prepare(MinecraftServer server,Stage s) throws Exception {
         var l=server.overworld();var p=s.pos();
         if(s.action.equals("setup")){
-            var block=net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(VectorPropellers.ID,IDS[s.variant]));
+            var block=net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(VectorControls.ID,IDS[s.variant]));
             var face=s.variant==2?Direction.UP:Direction.NORTH;
             for(var q:s.grouped?MarineAssembly.square(p,face):List.of(p)){
                 l.setBlockAndUpdate(q,block.defaultBlockState().setValue(VectorPropellerBlock.FACING,face));var h=host(l,q);h.steeringEntity().initialize();
@@ -92,7 +92,7 @@ public final class MultiplayerSmoke {
         }
         if(s.action.equals("ship")){
             for(var ground:BlockPos.betweenClosed(p.offset(-16,-2,-16),p.offset(16,-2,16)))l.setBlockAndUpdate(ground,Blocks.BEDROCK.defaultBlockState());
-            l.setBlockAndUpdate(p,VectorPropellers.BLOCK.get().defaultBlockState().setValue(VectorPropellerBlock.FACING,Direction.NORTH));
+            l.setBlockAndUpdate(p,VectorControls.BLOCK.get().defaultBlockState().setValue(VectorPropellerBlock.FACING,Direction.NORTH));
             var result=dev.simulated_team.simulated.util.SimAssemblyHelper.assembleFromSingleBlock(l,p,p,true,true);
             check(result!=null,"Ship assembly");ship=(dev.ryanhcode.sable.sublevel.ServerSubLevel)result.subLevel();shipAnchor=p.offset(result.offset());
             var h=host(l,shipAnchor);h.steeringEntity().initialize();
@@ -105,7 +105,7 @@ public final class MultiplayerSmoke {
         }
         if(ship!=null){p=shipAnchor;stages.set(index,new Stage(s.id,s.variant,s.action,p.getX(),p.getY(),p.getZ(),s.first,s.last,s.inverted,s.powered,s.grouped,s.andesite));}
         if(s.action.equals("split"))l.setBlockAndUpdate(p.east().above(),Blocks.AIR.defaultBlockState());
-        if(s.action.equals("merge"))l.setBlockAndUpdate(p.east().above(),VectorPropellers.UNDERWATER_BLOCK.get().defaultBlockState().setValue(VectorPropellerBlock.FACING,Direction.NORTH));
+        if(s.action.equals("merge"))l.setBlockAndUpdate(p.east().above(),VectorControls.UNDERWATER_BLOCK.get().defaultBlockState().setValue(VectorPropellerBlock.FACING,Direction.NORTH));
         for(var player:server.getPlayerList().getPlayers()){
             player.setGameMode(GameType.CREATIVE);player.getAbilities().flying=true;player.onUpdateAbilities();
             boolean a=player.getGameProfile().getName().equals("VectorA");

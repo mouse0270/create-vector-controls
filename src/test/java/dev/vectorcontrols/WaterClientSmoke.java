@@ -23,7 +23,7 @@ public class WaterClientSmoke {
         if(ticks==10)mc.getSingleplayerServer().execute(()->{
             var level=mc.getSingleplayerServer().overworld();var player=mc.getSingleplayerServer().getPlayerList().getPlayers().getFirst();
             for(BlockPos pos:BlockPos.betweenClosed(-3,98,-3,18,104,5))level.removeBlock(pos,false);
-            var states=java.util.List.of(VectorPropellers.UNDERWATER_BLOCK.get().defaultBlockState().setValue(VectorPropellerBlock.FACING,Direction.NORTH),VectorPropellers.UNDERWATER_BLOCK.get().defaultBlockState().setValue(VectorPropellerBlock.FACING,Direction.UP),VectorPropellers.UNDERWATER_BLOCK.get().defaultBlockState().setValue(VectorPropellerBlock.FACING,Direction.DOWN));for(int index=0;index<states.size();index++){
+            var states=java.util.List.of(VectorControls.UNDERWATER_BLOCK.get().defaultBlockState().setValue(VectorPropellerBlock.FACING,Direction.NORTH),VectorControls.UNDERWATER_BLOCK.get().defaultBlockState().setValue(VectorPropellerBlock.FACING,Direction.UP),VectorControls.UNDERWATER_BLOCK.get().defaultBlockState().setValue(VectorPropellerBlock.FACING,Direction.DOWN));for(int index=0;index<states.size();index++){
                 var pos=new BlockPos(index*4,100,0);var state=states.get(index);level.setBlockAndUpdate(pos,state);
                 var be=(VectorPropellerEntity)level.getBlockEntity(pos);be.initialize();
                 player.teleportTo(pos.getX()+.5,100,pos.getZ()-1);

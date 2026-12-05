@@ -1,6 +1,6 @@
 package dev.vectorcontrols.tests;
 
-import dev.vectorcontrols.VectorPropellers;
+import dev.vectorcontrols.VectorControls;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -24,7 +24,7 @@ public final class SectionSmoke {
             if(section==null||!section.title().text().getString().equals("Vector Propellers"))throw new AssertionError("Section resource/title missing");
             var sprite=mc.getGuiSprites().getSprite(section.sprite());if(!sprite.contents().name().equals(section.sprite()))throw new AssertionError("Missing banner sprite");
             if(BuiltInRegistries.CREATIVE_MODE_TAB.containsKey(ResourceLocation.fromNamespaceAndPath("vectorcontrols","main")))throw new AssertionError("Standalone tab still exists");
-            var expected=List.of(VectorPropellers.ITEM.get(),VectorPropellers.WOODEN_ITEM.get(),VectorPropellers.SMART_ITEM.get(),VectorPropellers.UNDERWATER_ITEM.get(),VectorPropellers.BEARING_ITEM.get(),VectorPropellers.GYRO_BEARING_ITEM.get());
+            var expected=List.of(VectorControls.ITEM.get(),VectorControls.WOODEN_ITEM.get(),VectorControls.SMART_ITEM.get(),VectorControls.UNDERWATER_ITEM.get(),VectorControls.BEARING_ITEM.get(),VectorControls.GYRO_BEARING_ITEM.get());
             var display=new ArrayList<ItemStack>();var search=new ArrayList<ItemStack>();dev.simulated_team.simulated.registrate.simulated_tab.SimulatedCreativeTab.processItems(display::add,search::add);
             for(var item:expected){
                 if(!id.equals(dev.simulated_team.simulated.registrate.SimulatedRegistrate.sectionOf(item)))throw new AssertionError("Wrong item section");

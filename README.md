@@ -46,7 +46,7 @@ Underwater blades need water to produce thrust. A 2x2 requires four propellers f
 
 The Aeronautics variants retain their native propulsion behavior, with wireless steering added. Gyroscopic bearings keep their native leveling and redstone leveling lock. Underwater defaults are balanced against Deep Seas 3.4.8, but replacement is manual: this mod does not convert Deep Seas block IDs. Immersion rules differ, groups are limited to 2x2, and there are no entity-pushing water currents. See the [detailed guide](docs/GUIDE.md) for configuration and compatibility details.
 
-The namespace is `vectorcontrols`. Existing development-world aliases for `vectorpropellers:vector_*` are retained. The server config filename remains `vectorpropellers-server.toml`. Replace the old add-on JAR rather than installing both names together.
+The namespace is `vectorcontrols` and the server config is `vectorcontrols-server.toml`. Legacy development IDs and config filenames are no longer supported. Worlds already using the current IDs are unaffected. Replace the old add-on JAR rather than installing both names together.
 
 ## Build and contribute
 

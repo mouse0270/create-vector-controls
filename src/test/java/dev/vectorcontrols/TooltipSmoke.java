@@ -1,6 +1,6 @@
 package dev.vectorcontrols.tests;
 
-import dev.vectorcontrols.VectorPropellers;
+import dev.vectorcontrols.VectorControls;
 import com.simibubi.create.foundation.item.ItemDescription;
 import com.simibubi.create.foundation.item.KineticStats;
 import net.createmod.catnip.lang.FontHelper;
@@ -23,7 +23,7 @@ public final class TooltipSmoke {
         if(!Boolean.getBoolean("vectorcontrols.tooltipSmoke"))return;
         var mc=Minecraft.getInstance();if(mc.level==null||mc.player==null)return;ticks++;
         if(ticks==30){
-            var items=List.of(VectorPropellers.ITEM.get(),VectorPropellers.WOODEN_ITEM.get(),VectorPropellers.SMART_ITEM.get(),VectorPropellers.UNDERWATER_ITEM.get(),VectorPropellers.BEARING_ITEM.get(),VectorPropellers.GYRO_BEARING_ITEM.get());
+            var items=List.of(VectorControls.ITEM.get(),VectorControls.WOODEN_ITEM.get(),VectorControls.SMART_ITEM.get(),VectorControls.UNDERWATER_ITEM.get(),VectorControls.BEARING_ITEM.get(),VectorControls.GYRO_BEARING_ITEM.get());
             var nativeBlocks=List.of(dev.eriksonn.aeronautics.index.AeroBlocks.ANDESITE_PROPELLER.get(),dev.eriksonn.aeronautics.index.AeroBlocks.WOODEN_PROPELLER.get(),dev.eriksonn.aeronautics.index.AeroBlocks.SMART_PROPELLER.get(),dev.eriksonn.aeronautics.index.AeroBlocks.ANDESITE_PROPELLER.get(),dev.eriksonn.aeronautics.index.AeroBlocks.PROPELLER_BEARING.get(),dev.eriksonn.aeronautics.index.AeroBlocks.GYROSCOPIC_PROPELLER_BEARING.get());
             for(boolean goggles:new boolean[]{false,true}){
                 mc.player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD,goggles?com.simibubi.create.AllItems.GOGGLES.asStack():ItemStack.EMPTY);
@@ -39,7 +39,7 @@ public final class TooltipSmoke {
                     if(strings.stream().anyMatch(s->s.contains("Right-click")||s.contains("Water-only thrust")))throw new AssertionError("Legacy long tooltip remains");
                 }
             }
-            for(var block:List.of(VectorPropellers.BLOCK.get(),VectorPropellers.WOODEN_BLOCK.get(),VectorPropellers.SMART_BLOCK.get(),VectorPropellers.UNDERWATER_BLOCK.get())){
+            for(var block:List.of(VectorControls.BLOCK.get(),VectorControls.WOODEN_BLOCK.get(),VectorControls.SMART_BLOCK.get(),VectorControls.UNDERWATER_BLOCK.get())){
                 var be=new dev.vectorcontrols.VectorPropellerEntity(new net.minecraft.core.BlockPos(0,150,0),block.defaultBlockState());be.setLevel(mc.level);be.initialize();be.setSpeed(32);
                 be.receivers[0].frequency(true,new ItemStack(net.minecraft.world.item.Items.GOLD_INGOT));be.receivers[0].frequency(false,new ItemStack(net.minecraft.world.item.Items.GOLD_INGOT));
                 var normal=new ArrayList<Component>();var expanded=new ArrayList<Component>();be.addToGoggleTooltip(normal,false);be.addToGoggleTooltip(expanded,true);
@@ -56,7 +56,7 @@ public final class TooltipSmoke {
                     if(group.stream().noneMatch(c->c.getString().contains("512")))throw new AssertionError("Missing combined 512 SU stress: "+group);
                     if(group.stream().noneMatch(c->c.getString().contains("Water flow:"))||group.stream().anyMatch(c->c.getString().contains("Airflow:")))throw new AssertionError("Water flow label missing");
                 }
-                if(block==VectorPropellers.WOODEN_BLOCK.get()){gogglesNormal=normal;gogglesExpanded=expanded;}
+                if(block==VectorControls.WOODEN_BLOCK.get()){gogglesNormal=normal;gogglesExpanded=expanded;}
             }
             System.out.println("GOGGLES_TESTS_PASSED: four standalone variants, normal/sneaking, empty channels and preserved stats");
             System.out.println("TOOLTIP_TESTS_PASSED: six variants, compact/Shift descriptions and native stress with/without goggles");
@@ -69,7 +69,7 @@ public final class TooltipSmoke {
         Preview(){super(Component.literal("Tooltip review"));}
         @Override public void render(net.minecraft.client.gui.GuiGraphics g,int x,int y,float partial){
             g.fill(0,0,width,height,0xff242930);
-            var mc=Minecraft.getInstance();var item=VectorPropellers.UNDERWATER_ITEM.get();
+            var mc=Minecraft.getInstance();var item=VectorControls.UNDERWATER_ITEM.get();
             var normal=new ItemStack(item).getTooltipLines(Item.TooltipContext.of(mc.level),mc.player,TooltipFlag.NORMAL);
             var expanded=new ArrayList<Component>(normal);expanded.remove(1);expanded.addAll(1,ItemDescription.create(item,FontHelper.Palette.STANDARD_CREATE).linesOnShift());
             g.drawString(font,"Goggles: normal",18,12,0xffffff);g.renderComponentTooltip(font,gogglesNormal,18,35);
